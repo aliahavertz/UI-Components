@@ -1,32 +1,161 @@
-# React + TypeScript + Vite
+# UI Components
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A reusable React component library built with **React, TypeScript, Radix UI, Vanilla Extract and Storybook**.
 
-Currently, two official plugins are available:
+UI Components provides reusable, customizable and consistently styled components that can be integrated into React applications.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Reusable React components
+- TypeScript support
+- Component variants and styling with Vanilla Extract
+- Accessible primitives using Radix UI where appropriate
+- Component documentation and previews with Storybook
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React 19
+- TypeScript
+- Vite
+- Radix UI
+- Vanilla Extract
+- Storybook
+- pnpm
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Available Components
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+| Component | Description |
+|---|---|
+| Button | Reusable button with different variants and sizes |
+| Header | Customizable application header |
+| Footer | Footer with branding and navigation links |
+| Label | Form label with required, optional and error states |
+| Fields | Reusable text input with labels and helper messages |
+| Select | Customizable native select input |
+| Checkbox | Checkbox with label, description and error message |
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- pnpm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/aliahavertz/UI-Components.git
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Navigate into the project:
+
+```bash
+cd UI-Components
+```
+
+Install dependencies:
+
+```bash
+pnpm install
+```
+
+## Development
+
+Start the Vite development server:
+
+```bash
+pnpm dev
+```
+
+## Storybook
+
+Run Storybook to explore the available components and their variations:
+
+```bash
+pnpm storybook
+```
+
+Storybook will be available at:
+
+```text
+http://localhost:6006
+```
+
+## Building the Library
+
+Generate the production build:
+
+```bash
+pnpm build
+```
+
+The generated files are placed in the `dist` directory.
+
+The build includes:
+
+- ES Module output
+- CommonJS output
+- CSS stylesheet
+- TypeScript declaration files
+
+## Usage
+
+After installing or linking the library into another React project, import the components:
+
+```tsx
+import { Button, Header, Footer, Label, Fields, Select, Checkbox } from "ui-components";
+import "ui-components/style.css";
+
+function App() {
+  return (
+    <div>
+      <Header title="My Application" />
+
+      <Button variant="primary">
+        Get Started
+      </Button>
+
+      <Fields label="Username" placeholder="Enter username" />
+
+      <Checkbox label="Remember me" />
+    </div>
+  );
+}
+
+export default App;
+```
+
+## Project Structure
+
+```text
+UI-Components/
+├── .storybook/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Button/
+│   │   ├── Header/
+│   │   ├── Footer/
+│   │   ├── Label/
+│   │   ├── Fields/
+│   │   ├── Select/
+│   │   └── Checkbox/
+│   ├── styles/
+│   └── index.ts
+├── package.json
+├── tsconfig.json
+├── tsconfig.build.json
+└── vite.config.ts
+```
+
+## Author
+
+Developed as a personal project to explore reusable component development, React, TypeScript and frontend architecture.
+
+---
+
+**Built with React and TypeScript.**
