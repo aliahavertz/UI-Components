@@ -109,5 +109,6 @@ export const AsLink: Story = {
   args: {
     asChild: true,
     children: <a href="/dashboard">Go to Dashboard</a>,
+    size: "sm"
   },
 };

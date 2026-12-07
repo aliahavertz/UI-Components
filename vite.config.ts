@@ -8,4 +8,21 @@ export default defineConfig({
     react(),
     vanillaExtractPlugin(),
   ],
+
+  build: {
+    lib: {
+      entry: "src/index.ts",
+      formats: ["es"],
+      fileName: "index",
+      cssFileName: "style",
+    },
+
+    rollupOptions: {
+      external: [
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+      ],
+    },
+  },
 });

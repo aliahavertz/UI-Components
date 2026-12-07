@@ -88,7 +88,7 @@ export const WithError: Story = {
     value: "invalid-email",
     error: "Please enter a valid email address.",
     inputSize: "sm"
-  },
+  }, 
 };
 
 // Disabled field

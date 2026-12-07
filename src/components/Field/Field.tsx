@@ -35,7 +35,7 @@ export function Field({
   const generatedId = useId();
 
   const inputId = id || generatedId;
-
+    
   const descriptionId = `${inputId}-description`;
 
   const describedBy = [
@@ -50,7 +50,7 @@ export function Field({
       <div className={fieldWrapper}>
         <RadixLabel.Root
           htmlFor={inputId}
-          className={fieldLabel}
+          className={fieldLabel} 
         >
           {label}
 
