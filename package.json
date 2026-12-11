@@ -6,9 +6,7 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/types/index.d.ts",
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
@@ -17,12 +15,15 @@
     },
     "./style.css": "./dist/style.css"
   },
+  "sideEffects": ["**/*.css"],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.types.json",
+    "lint": "oxlint",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "prepare": "pnpm build"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",
@@ -51,7 +52,7 @@
     "@vanilla-extract/vite-plugin": "^5.2.6",
     "@vitejs/plugin-react": "^6.1.2",
     "@vitest/browser-playwright": "latest",
-    "@vitest/coverage-v8": "latest",
+    "@vitest/coverage-v8": "^4.0.0",
     "oxlint": "^1.90.0",
     "playwright": "latest",
     "react": "^19.3.1",

@@ -35,10 +35,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     if (asChild) {
       return (
-        <Slot
-          className={combinedClassName}
-          {...props}
-        >
+        <Slot className={combinedClassName} {...props}>
           {children}
         </Slot>
       );

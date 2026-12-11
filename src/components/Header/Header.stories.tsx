@@ -2,11 +2,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Header } from "./Header";
 import { Button } from "../Button";
+import { themeClass } from "../../styles/theme.css";
 
 const meta = {
   title: "Components/Header",
   component: Header,
   tags: ["autodocs"],
+
+  decorators: [
+    (Story) => (
+      <div className={themeClass}>
+        <Story />
+      </div>
+    ),
+  ],
+
   parameters: {
     layout: "fullscreen",
     docs: {
@@ -16,6 +26,7 @@ const meta = {
       },
     },
   },
+
   argTypes: {
     title: {
       control: "text",
